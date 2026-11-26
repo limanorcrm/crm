@@ -59,10 +59,12 @@
 </div>
 <script>
   // ▼ 唯一要改的地方：貼上 Apps Script 網頁應用程式的 /exec 網址
-  var EXEC_URL = 'https://script.google.com/macros/s/請貼上部署ID/exec';
+  var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxnV8MGaS1tbxfYtOLvoG0UZ89M4v_DslIUnoMDIwd9BtNHIGDqJ6I7gQHxX8vhzON9AQ/exec';
 
   (function(){
-    var ok = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(EXEC_URL);
+    // 容許 /a/macros/網域/ 形式；自動去掉空白和 /u/1/ 這類帳號切換段
+    EXEC_URL = String(EXEC_URL).trim().replace(/\/u\/\d+\//, '/');
+    var ok = /^https:\/\/script\.google\.com\/(a\/macros\/[^\/]+|macros)\/s\/[\w-]+\/exec\/?(\?.*)?$/.test(EXEC_URL);
     var go = document.getElementById('go');
     // 「?setup」＝加到桌面的教學頁：不轉址，並把網址列還原成乾淨網址，桌面捷徑才會存到正確位置
     if (/[?&]setup\b/.test(location.search)) {
