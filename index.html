@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>櫟莊園CRM</title>
+<meta name="apple-mobile-web-app-title" content="櫟莊園CRM">
+<meta name="application-name" content="櫟莊園CRM">
+<meta name="theme-color" content="#f6f1e7">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html,body{margin:0;height:100%;background:#f6f1e7;color:#5a4632;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+  .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:32px 24px;box-sizing:border-box;text-align:center}
+  .logo{width:min(260px,70vw);height:auto}
+  .sub{margin-top:14px;font-size:17px;letter-spacing:4px;color:#7a6248}
+  .spin{width:30px;height:30px;margin:34px auto 12px;border:3px solid #e2d6c2;border-top-color:#8a6a48;
+    border-radius:50%;animation:r .9s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  .msg{font-size:14px;color:#8b7760}
+  .go{display:inline-block;margin-top:18px;font-size:14px;color:#8a6a48}
+  .guide{display:none;max-width:420px;margin-top:28px;text-align:left;background:#fff;border:1px solid #e6dccb;
+    border-radius:14px;padding:18px 20px;font-size:15px;line-height:1.7;color:#4a3a2a}
+  .guide h2{margin:0 0 8px;font-size:16px;color:#5a4632}
+  .guide ol{margin:4px 0 14px;padding-left:22px}
+  .setup .spin,.setup .msg,.setup .go{display:none}
+  .setup .guide{display:block}
+</style>
+</head>
+<body>
+<div class="wrap" id="w">
+  <img class="logo" src="logo.png" alt="櫟莊園">
+  <div class="sub">CRM 會員系統</div>
+  <div class="spin"></div>
+  <div class="msg" id="msg">正在開啟，請稍候…</div>
+  <a class="go" id="go" href="#">沒有自動開啟？請點這裡</a>
+
+  <div class="guide">
+    <h2>把「櫟莊園CRM」加到手機桌面</h2>
+    <b>iPhone（請用 Safari 開啟這頁）</b>
+    <ol>
+      <li>點下方中間的「分享」按鈕（方框加向上箭頭）</li>
+      <li>往下滑，點「加入主畫面」</li>
+      <li>名稱維持「櫟莊園CRM」，點右上角「加入」</li>
+    </ol>
+    <b>Android（請用 Chrome 開啟這頁）</b>
+    <ol>
+      <li>點右上角「⋮」</li>
+      <li>點「加到主畫面」</li>
+      <li>點「新增」</li>
+    </ol>
+    加好之後，從桌面的櫟字圖示點開，就會直接進入登入畫面。
+  </div>
+</div>
+<script>
+  // ▼ 唯一要改的地方：貼上 Apps Script 網頁應用程式的 /exec 網址
+  var EXEC_URL = 'https://script.google.com/macros/s/請貼上部署ID/exec';
+
+  (function(){
+    var ok = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(EXEC_URL);
+    var go = document.getElementById('go');
+    // 「?setup」＝加到桌面的教學頁：不轉址，並把網址列還原成乾淨網址，桌面捷徑才會存到正確位置
+    if (/[?&]setup\b/.test(location.search)) {
+      document.getElementById('w').className = 'wrap setup';
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      return;
+    }
+    if (!ok) { document.getElementById('msg').textContent = '入口網址尚未設定，請通知管理者'; go.style.display='none'; return; }
+    go.href = EXEC_URL;
+    setTimeout(function(){ location.replace(EXEC_URL); }, 700);
+  })();
+</script>
+</body>
+</html>
